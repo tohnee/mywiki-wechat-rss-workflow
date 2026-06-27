@@ -1,0 +1,57 @@
+# workflow.yaml — MyWiki 双轨制工作流配置
+
+# ===== Track A: Discovery =====
+track_a:
+  enabled: true
+  # 登录 Token 缓存文件位置（与 wx-mp-rss-core 默认一致）
+  token_file: "wx_token.json"
+  # 两次发现之间最少间隔（秒），防风控
+  min_interval_seconds: 30
+  # 每日最多抓取次数（限流）
+  max_daily_runs: 4
+  # 失败重试
+  max_retries: 2
+  retry_delay_seconds: 60
+
+# ===== Track B: Ingestion =====
+track_b:
+  enabled: true
+  # 抓取超时（秒）
+  fetch_timeout_seconds: 30
+  # 优先用 defuddle，否则走 WebFetch 直接调用
+  prefer_defuddle: true
+  # 头条镜像 fallback
+  toutiao_fallback: true
+  # 一次最多处理多少篇（队列切片）
+  max_batch_size: 50
+  # 是否更新 wiki/index.md 和 wiki/log.md
+  update_wiki_index: true
+
+# ===== Track C: Orchestrator =====
+track_c:
+  # 默认 dry-run=false 真正执行；用户可加 --dry-run
+  dry_run_default: false
+  # 健康检查文件
+  health_file: ".workflow/data/health.json"
+  # 运行日志（追加）
+  run_log_file: ".workflow/data/run_log.jsonl"
+  # 健康检查失败时是否发送通知（可扩展）
+  notify_on_failure: false
+
+# ===== 数据目录 =====
+paths:
+  queue_file: ".workflow/data/watch_queue.json"
+  seen_file: ".workflow/data/seen_articles.json"
+  raw_articles: ".raw/articles"
+  sources: "wiki/sources"
+  index: "wiki/index.md"
+  log: "wiki/log.md"
+
+# ===== AI 增强（可选，暂未启用）=====
+ai_enrich:
+  enabled: false  # 设置为 true 启用摘要/打标
+  provider: "gemini"  # gemini | openai | claude
+  model: "gemini-2.0-flash-lite"
+  rate_limit_seconds: 7
+  batch_size: 5
+  min_score: 0  # 0=不过滤

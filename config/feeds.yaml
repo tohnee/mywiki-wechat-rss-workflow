@@ -1,0 +1,40 @@
+# feeds.yaml — MyWiki 公众号监控列表
+#
+# 字段说明：
+#   name: 公众号名称（用于搜索 fakeid）
+#   count: 抓取最近几篇（建议 ≤ 20）
+#   require_keywords: 标题必须包含的关键词（过滤用，可选）
+#   block_keywords: 标题不能包含的关键词（过滤用，可选）
+#
+# 注意：name 必须与公众号在微信公众平台注册的名称完全一致，
+#       否则 wx-mp-rss-core 的 get_feed_fakeid() 会返回空。
+
+feeds:
+  # ===== Agent / AI 方向 =====
+  - name: "Datawhale"
+    count: 5
+  - name: "机器之心"
+    count: 5
+  - name: "量子位"
+    count: 5
+  - name: "新智元"
+    count: 5
+    block_keywords: ["广告", "合作"]
+
+  # ===== 开发者 / 技术 =====
+  - name: "阮一峰的网络日志"
+    count: 3
+  - name: "InfoQ"
+    count: 5
+  - name: "卡兹克"
+    count: 5
+    # 卡兹克的文章标题偏长，需要过滤无意义推广
+    block_keywords: ["小程序", "拼多多"]
+  - name: "赛博禅心"
+    count: 5
+
+  # ===== 工具 / 效率 =====
+  - name: "少数派"
+    count: 5
+  - name: "利器"
+    count: 3

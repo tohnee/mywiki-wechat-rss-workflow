@@ -1,0 +1,17 @@
+{
+  "_comment": "feeds.json — MyWiki 公众号监控列表",
+  "_format_version": "1.0",
+  "_note": "字段: name=公众号名称(用于搜fakeid), count=抓取最近几篇, require_keywords=标题必须包含(可选), block_keywords=标题不能包含(可选)",
+  "feeds": [
+    { "name": "Datawhale", "count": 5 },
+    { "name": "机器之心", "count": 5 },
+    { "name": "量子位", "count": 5 },
+    { "name": "新智元", "count": 5, "block_keywords": ["广告", "合作"] },
+    { "name": "阮一峰的网络日志", "count": 3 },
+    { "name": "InfoQ", "count": 5 },
+    { "name": "卡兹克", "count": 5, "block_keywords": ["小程序", "拼多多"] },
+    { "name": "赛博禅心", "count": 5 },
+    { "name": "少数派", "count": 5 },
+    { "name": "利器", "count": 3 }
+  ]
+}

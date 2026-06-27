@@ -1,0 +1,12 @@
+# .workflow/ — mywiki WeChat RSS workflow
+# 不入库；运行时数据；可放入 .gitignore
+data/*
+logs/*
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+wx_token.json
+*.log
+!data/.gitkeep
+!logs/.gitkeep

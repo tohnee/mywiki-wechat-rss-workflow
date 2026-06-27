@@ -1,0 +1,15 @@
+# mywiki WeChat RSS workflow dependencies
+# 核心依赖（必需）
+pyyaml>=6.0.1
+
+# Track A: wx-mp-rss-core
+wx-mp-rss-core>=0.1.0
+playwright>=1.40.0
+beautifulsoup4>=4.12.0
+requests>=2.32.0
+Pillow>=10.0.0
+qrcode>=7.4.0
+
+# Track B: 解析层
+defuddle>=0.6.0  # 干净的网页→markdown 转换
+lxml>=5.1.0
