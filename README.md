@@ -2,7 +2,7 @@
 
 > 把优质内容从微信里"解放"出来，重新掌控自己的信息流 — 双轨制 WeChat RSS 自动化工作流。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/yourname/mywiki-wechat-rss-workflow/graphs/commit-activity)
 
@@ -196,4 +196,4 @@ mywiki-wechat-rss-workflow/
 
 ## 许可证
 
-[MIT License](LICENSE)
+[MITNC-1.0](LICENSE)
